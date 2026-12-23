@@ -260,6 +260,8 @@ button{
 .side-nav a.here,
 .side-nav a.on{ color:var(--accent); }
 
+.nav-pick{ display:none; }
+
 /* A section and the pages under it. The pages are folded away and open while
    the section is tabbed into; the section you are in has
    .open and stays that way. The fold animates its height through a grid row
@@ -724,13 +726,37 @@ button{
   .nav-group:has(:focus-visible) .nav-sub{ display:none; }
   .nav-group.open .nav-sub{ display:block; animation:nav-in .3s ease both; }
   .nav-sub > div{ flex-direction:row; gap:.9em; padding:0; overflow:visible; }
-  /* When a section's pages are too many for one line, they wrap onto a
-     second line, right-aligned under the first, rather than run off the
-     left edge. */
-  .nav-group{ white-space:normal; overflow-x:visible; }
-  .nav-group.open .nav-sub{ flex:1 1 auto; min-width:0; }
-  .nav-sub > div{ flex-wrap:wrap; justify-content:flex-end; row-gap:.2em; }
-  .nav-sub > div > *{ white-space:nowrap; }
+  /* Projects: only the project you are on stands beside the word, with a
+     small arrow. Tapping it, or the word, opens a list of every project
+     under the line (nav.js builds .nav-pick and adds .listing). */
+  .nav-group:has(> a.nav-top[href="projects.html"]){ position:relative; overflow:visible; }
+  .nav-group:has(> a.nav-top[href="projects.html"]) .nav-sub a:not(.on){ display:none; }
+  .nav-group:has(> a.nav-top[href="projects.html"]) .nav-sub a.on::after{
+    content:"";
+    display:inline-block;
+    width:.36em; height:.36em;
+    margin-left:.5em;
+    border-right:1px solid currentColor;
+    border-bottom:1px solid currentColor;
+    transform:translateY(-.28em) rotate(45deg);
+    transition:transform .25s ease;
+  }
+  .nav-group.listing .nav-sub a.on::after{ transform:translateY(.02em) rotate(-135deg); }
+  .nav-group.listing:not(:has(.nav-sub a.on)) > .nav-top{ color:var(--accent); }
+  .nav-group.listing > .nav-pick{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:.55em;
+    position:absolute;
+    top:100%;
+    right:0;
+    z-index:60;
+    padding:.95em 0 .8em 1.6em;
+    background:var(--bg);
+    white-space:nowrap;
+    animation:nav-in .25s ease both;
+  }
   .nav-group.open > .nav-top:not(.here){ color:var(--faint); }
   .nav-group.tapped > .nav-top:not(.here){ color:var(--accent); }
 
