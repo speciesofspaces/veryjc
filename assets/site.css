@@ -724,6 +724,13 @@ button{
   .nav-group:has(:focus-visible) .nav-sub{ display:none; }
   .nav-group.open .nav-sub{ display:block; animation:nav-in .3s ease both; }
   .nav-sub > div{ flex-direction:row; gap:.9em; padding:0; overflow:visible; }
+  /* When a section's pages are too many for one line, they wrap onto a
+     second line, right-aligned under the first, rather than run off the
+     left edge. */
+  .nav-group{ white-space:normal; overflow-x:visible; }
+  .nav-group.open .nav-sub{ flex:1 1 auto; min-width:0; }
+  .nav-sub > div{ flex-wrap:wrap; justify-content:flex-end; row-gap:.2em; }
+  .nav-sub > div > *{ white-space:nowrap; }
   .nav-group.open > .nav-top:not(.here){ color:var(--faint); }
   .nav-group.tapped > .nav-top:not(.here){ color:var(--accent); }
 
