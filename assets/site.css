@@ -726,12 +726,12 @@ button{
   .nav-group:has(:focus-visible) .nav-sub{ display:none; }
   .nav-group.open .nav-sub{ display:block; animation:nav-in .3s ease both; }
   .nav-sub > div{ flex-direction:row; gap:.9em; padding:0; overflow:visible; }
-  /* Projects: only the project you are on stands beside the word, with a
-     small arrow. Tapping it, or the word, opens a list of every project
-     under the line (nav.js builds .nav-pick and adds .listing). */
-  .nav-group:has(> a.nav-top[href="projects.html"]){ position:relative; overflow:visible; }
-  .nav-group:has(> a.nav-top[href="projects.html"]) .nav-sub a:not(.on){ display:none; }
-  .nav-group:has(> a.nav-top[href="projects.html"]) .nav-sub a.on::after{
+  /* Projects and Studies: only the page or series you are on stands beside
+     the word, with a small arrow. Tapping it, or the word, opens a list of
+     them all under the line (nav.js builds .nav-pick and adds .listing). */
+  .nav-group:has(.nav-sub a){ position:relative; overflow:visible; }
+  .nav-group:has(.nav-sub a) .nav-sub a:not(.on){ display:none; }
+  .nav-group:has(.nav-sub a) .nav-sub a.on::after{
     content:"";
     display:inline-block;
     width:.36em; height:.36em;
@@ -743,6 +743,7 @@ button{
   }
   .nav-group.listing .nav-sub a.on::after{ transform:translateY(.02em) rotate(-135deg); }
   .nav-group.listing:not(:has(.nav-sub a.on)) > .nav-top{ color:var(--accent); }
+  .nav-pick a.on::after{ content:none; }
   .nav-group.listing > .nav-pick{
     display:flex;
     flex-direction:column;
