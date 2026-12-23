@@ -32,8 +32,8 @@ export const names = {
 
 // A line beside a project's name on the Projects page.
 export const meta = {
-  "midnight-blossom": "UK · Ongoing",
-  "margin": "London · Ongoing",
+  "midnight-blossom": "Ongoing",
+  "margin": "Ongoing",
   "cosa": "London · 2026",
   "the-meadow": "Edinburgh · 2012",
 };
@@ -44,10 +44,10 @@ export const meta = {
 // description ("") is kept empty: screen readers then pass over the picture.
 export const alt = {
   "000-00": "",
-  "100-01": "Cherry blossom lit against a deep blue night sky, a lit window in the dark house below.",
-  "100-02": "White trumpet-shaped flowers hanging in the dark, almost black and white.",
-  "100-03": "A hand behind a branch of orange autumn leaves on red stems, lit by flash against the dark.",
-  "100-04": "Feathery pink grass heads and long green blades, lit by flash at night.",
+  "101-01": "Cherry blossom lit against a deep blue night sky, a lit window in the dark house below.",
+  "101-02": "White trumpet-shaped flowers hanging in the dark, almost black and white.",
+  "101-03": "A hand behind a branch of orange autumn leaves on red stems, lit by flash against the dark.",
+  "101-04": "Feathery pink grass heads and long green blades, lit by flash at night.",
   "103-00": "Double exposure of two framed mirrors of sky held up in a field, a chair in the foreground.",
   "103-01": "A figure seated in a field, holding a mirror that shows sky where the head and body would be.",
   "103-02": "Double exposure of a standing figure, a chair and a mirror on grass.",
